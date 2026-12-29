@@ -13612,21 +13612,8 @@ This makes surprises (and bugs) inevitable.
 
 ##### Reason
 
-Overflow usually makes your numeric algorithm meaningless.
-Incrementing a value beyond a maximum value can lead to memory corruption and undefined behavior.
-
-##### Example, bad
-
-    int a[10];
-    a[10] = 7;   // bad, array bounds overflow
-
-    for (int n = 0; n <= 10; ++n)
-        a[n] = 9;   // bad, array bounds overflow
-
-##### Example, bad
-
-    int n = numeric_limits<int>::max();
-    int m = n + 1;   // bad, numeric overflow
+Numeric overflow makes your algorithm meaningless.
+Expressions resulting in overflow exhibit undefined behavior.
 
 ##### Example, bad
 
@@ -13634,38 +13621,24 @@ Incrementing a value beyond a maximum value can lead to memory corruption and un
 
     auto a = area(10'000'000, 100'000'000);   // bad, numeric overflow
 
-##### Exception
-
-Use unsigned types if you really want modular arithmetic.
-
-**Alternative**: For critical applications that can afford some overhead, use a range-checked integer and/or floating-point type.
-
-##### Enforcement
-
-???
-
-### <a name="res-underflow"></a>ES.104: Don't underflow
-
-##### Reason
-
-Decrementing a value beyond a minimum value can lead to memory corruption and undefined behavior.
-
 ##### Example, bad
 
-    int a[10];
-    a[-2] = 7;   // bad
-
-    int n = 101;
-    while (n--)
-        a[n - 1] = 9;   // bad (twice)
+    int n = numeric_limits<int>::min();
+    int m = n - 1;   // bad, negative numeric overflow
 
 ##### Exception
 
 Use unsigned types if you really want modular arithmetic.
 
+**Alternative**: For testing and for critical applications that can afford some overhead, use a range-checked integer, compiler options to trap overflow, or floating-point type.
+
 ##### Enforcement
 
-???
+* Flag arithmetic expressions that will result in overflow.
+
+##### See also
+
+* [ES.46: Avoid lossy (narrowing, truncating) arithmetic conversions](#res-narrowing)
 
 ### <a name="res-zero"></a>ES.105: Don't divide by integer zero
 
